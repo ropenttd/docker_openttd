@@ -71,7 +71,7 @@ You'll probably want stuff to be persistent between container rebuilds, so we've
 
 > [!IMPORTANT]  
 > If we can't find an `openttd.cfg` in `/config`, we'll attempt to ask OpenTTD to start a new configuration directory there.
-> We strongly recommend that if you're starting fresh, you stop the container and configure `openttd.cfg` as per [the wiki](https://wiki.openttd.org/Openttd.cfg).
+> We strongly recommend that if you're starting fresh, you stop the container and configure `openttd.cfg` as per [the wiki](https://wiki.openttd.org/en/Archive/Manual/Settings/Openttd.cfg).
 
 > [!WARNING]  
 > Separately mounting sub-directories of `/config` (such as `/save`) is unsupported, and may result in
