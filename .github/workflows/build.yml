@@ -14,6 +14,19 @@ env:
 
 
 jobs:
+  keepalive:
+    # Prevent GitHub from disabling the schedule after 60 days of inactivity
+    # See: https://github.com/liskin/gh-workflow-keepalive
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-slim
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT repos/${{ github.repository }}/actions/workflows/build.yml/enable
+
   get-upstream-versions:
     # This is a bit yucky - it feels like it should be possible to do this with a matrix.
     runs-on: ubuntu-24.04
