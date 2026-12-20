@@ -1,7 +1,7 @@
 # BUILD ENVIRONMENT
 FROM debian:stable-slim AS ottd_build
 
-ARG OPENTTD_VERSION="14.1"
+ARG OPENTTD_VERSION="16.0"
 ARG OPENGFX_VERSION="7.1"
 
 # Get things ready
@@ -49,7 +49,6 @@ RUN mkdir -p /app/data/baseset/ \
 # DEPLOY ENVIRONMENT
 
 FROM debian:stable-slim
-ARG OPENTTD_VERSION="14.1"
 
 # Setup the environment and install runtime dependencies
 RUN mkdir -p /config \
