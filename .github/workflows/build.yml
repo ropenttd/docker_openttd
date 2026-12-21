@@ -17,6 +17,8 @@ jobs:
   keepalive:
     # Prevent GitHub from disabling the schedule after 60 days of inactivity
     # See: https://github.com/liskin/gh-workflow-keepalive
+    # TODO: To be resolved in a cleaner way in future
+    # See: https://github.com/ropenttd/docker_openttd/issues/21
     if: github.event_name == 'schedule'
     runs-on: ubuntu-slim
     permissions:
