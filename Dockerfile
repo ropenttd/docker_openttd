@@ -1,5 +1,5 @@
 # BUILD ENVIRONMENT
-FROM debian:stable-slim AS ottd_build
+FROM debian:13-slim AS ottd_build
 
 ARG OPENTTD_VERSION="16.0"
 ARG OPENGFX_VERSION="8.0"
@@ -48,7 +48,7 @@ RUN mkdir -p /app/data/baseset/ \
 # END BUILD ENVIRONMENT
 # DEPLOY ENVIRONMENT
 
-FROM debian:stable-slim
+FROM debian:13-slim
 
 # Setup the environment and install runtime dependencies
 RUN mkdir -p /config \
@@ -56,7 +56,7 @@ RUN mkdir -p /config \
     && apt-get update \
     && apt-get install -y \
     libc6 \
-    libcurl4 \
+    libcurl4t64 \
     zlib1g \
     liblzma5 \
     liblzo2-2 \
