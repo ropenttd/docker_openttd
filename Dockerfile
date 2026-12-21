@@ -2,7 +2,7 @@
 FROM debian:stable-slim AS ottd_build
 
 ARG OPENTTD_VERSION="16.0"
-ARG OPENGFX_VERSION="7.1"
+ARG OPENGFX_VERSION="8.0"
 
 # Get things ready
 RUN mkdir -p /config \
